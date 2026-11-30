@@ -44,12 +44,27 @@ namespace Bonsai.Spinnaker
         public ColorProcessingAlgorithm ColorProcessing { get; set; }
 
         /// <summary>
+        /// Configures the selected camera before acquisition starts.
+        /// </summary>
+        /// <param name="handle">A handle to the camera to configure.</param>
+        /// <exception cref="InvalidOperationException">
+        /// Unable to configure the camera acquisition mode.
+        /// </exception>
+        protected virtual void Configure(SpinnakerCameraHandle handle)
+        {
+#pragma warning disable CS0618 // Type or member is obsolete
+            Configure(handle.GetManagedCamera());
+#pragma warning restore CS0618 // Type or member is obsolete
+        }
+
+        /// <summary>
         /// Configures the acquisition mode on the selected camera.
         /// </summary>
         /// <param name="camera">The camera to configure.</param>
         /// <exception cref="InvalidOperationException">
         /// Unable to configure the camera acquisition mode.
         /// </exception>
+        [Obsolete("Override Configure(SpinnakerCameraHandle) instead.")]
         protected virtual void Configure(IManagedCamera camera)
         {
             var nodeMap = camera.GetNodeMap();
@@ -169,7 +184,7 @@ namespace Bonsai.Spinnaker
                     try
                     {
                         camera.Init();
-                        captureInstance.Configure(camera);
+                        captureInstance.Configure(new SpinnakerCameraHandle(camera));
 
                         imageListener = new ImageEventListener(observer, captureInstance.ColorProcessing);
                         camera.RegisterEventHandler(imageListener);
