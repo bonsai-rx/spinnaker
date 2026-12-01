@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <Title>Bonsai - Spinnaker Library</Title>
-    <Description>Bonsai Library containing modules for acquiring images from FLIR Spinnaker cameras. A compatible FLIR Spinnaker SDK must be installed on the machine.</Description>
+    <Description>Bonsai Library containing modules for acquiring images from FLIR Spinnaker cameras. Requires a FLIR Spinnaker SDK 4.x installed on the machine.</Description>
     <TargetFramework>net472</TargetFramework>
   </PropertyGroup>
 

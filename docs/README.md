@@ -1,6 +1,6 @@
 # Bonsai - Spinnaker Library
 
-A Bonsai library for interfacing with FLIR cameras using the Spinnaker SDK version 4.2.0.83.
+A Bonsai library for interfacing with FLIR cameras using the Spinnaker SDK 4.x installed on the machine.
 
 ## How to Use
 
