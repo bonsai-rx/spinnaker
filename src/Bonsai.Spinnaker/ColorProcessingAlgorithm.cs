@@ -1,7 +1,7 @@
 ﻿namespace Bonsai.Spinnaker
 {
     /// <summary>
-    /// Specifies the method used to convert bayer pattern encoded color images.
+    /// Specifies the method used to convert Bayer pattern encoded color images.
     /// </summary>
     public enum ColorProcessingAlgorithm
     {
