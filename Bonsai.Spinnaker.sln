@@ -5,6 +5,8 @@ VisualStudioVersion = 17.12.35707.178
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bonsai.Spinnaker", "src\Bonsai.Spinnaker\Bonsai.Spinnaker.csproj", "{7A8DBCD4-4FCA-4AEA-BFC1-BE504EC38CDB}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bonsai.Spinnaker.Tests", "src\Bonsai.Spinnaker.Tests\Bonsai.Spinnaker.Tests.csproj", "{60264629-2FEC-46B6-B147-091A8E6C91A4}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "build", "build", "{E5660408-9097-4C96-BAA2-793E4886A481}"
 	ProjectSection(SolutionItems) = preProject
 		build\Common.csproj.props = build\Common.csproj.props
@@ -25,6 +27,10 @@ Global
 		{7A8DBCD4-4FCA-4AEA-BFC1-BE504EC38CDB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7A8DBCD4-4FCA-4AEA-BFC1-BE504EC38CDB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7A8DBCD4-4FCA-4AEA-BFC1-BE504EC38CDB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{60264629-2FEC-46B6-B147-091A8E6C91A4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{60264629-2FEC-46B6-B147-091A8E6C91A4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{60264629-2FEC-46B6-B147-091A8E6C91A4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{60264629-2FEC-46B6-B147-091A8E6C91A4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
