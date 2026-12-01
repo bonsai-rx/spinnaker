@@ -1,6 +1,6 @@
-.bonsai/Bonsai.exe*
-.bonsai/Packages/
-.bonsai/Settings/
 .vs/
-/artifacts/
 *.user
+/artifacts/
+**/.bonsai/Settings/
+**/.bonsai/Packages/
+**/.bonsai/Bonsai.exe*
