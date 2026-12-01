@@ -37,16 +37,21 @@ namespace Bonsai.Spinnaker
         public string SerialNumber { get; set; }
 
         /// <summary>
-        /// Gets or sets a value specifying the method used to process bayer pattern encoded
+        /// Gets or sets a value specifying the method used to process Bayer pattern encoded
         /// color images.
         /// </summary>
-        [Description("The method used to process bayer pattern encoded color images.")]
+        [Description("The method used to process Bayer pattern encoded color images.")]
         public ColorProcessingAlgorithm ColorProcessing { get; set; }
 
         /// <summary>
         /// Configures the selected camera before acquisition starts.
         /// </summary>
         /// <param name="handle">A handle to the camera to configure.</param>
+        /// <remarks>
+        /// The default implementation enables all available chunk data and sets the acquisition
+        /// mode to continuous. An override should call the base implementation to keep this
+        /// configuration.
+        /// </remarks>
         /// <exception cref="InvalidOperationException">
         /// Unable to configure the camera acquisition mode.
         /// </exception>
@@ -61,6 +66,11 @@ namespace Bonsai.Spinnaker
         /// Configures the acquisition mode on the selected camera.
         /// </summary>
         /// <param name="camera">The camera to configure.</param>
+        /// <remarks>
+        /// This method is obsolete. Override <see cref="Configure(SpinnakerCameraHandle)"/>
+        /// instead, since a derived class overriding this method cannot be loaded until other
+        /// code from this package has run.
+        /// </remarks>
         /// <exception cref="InvalidOperationException">
         /// Unable to configure the camera acquisition mode.
         /// </exception>
@@ -110,7 +120,7 @@ namespace Bonsai.Spinnaker
         /// </summary>
         /// <returns>
         /// A sequence of <see cref="SpinnakerDataFrame"/> objects representing each data
-        /// frame acquired from the camera and the managed chunk data containing additional
+        /// frame acquired from the camera and the chunk data containing additional
         /// information about the image.
         /// </returns>
         public override IObservable<SpinnakerDataFrame> Generate()
@@ -132,7 +142,7 @@ namespace Bonsai.Spinnaker
         /// </param>
         /// <returns>
         /// A sequence of <see cref="SpinnakerDataFrame"/> objects representing each data
-        /// frame acquired from the camera and the managed chunk data containing additional
+        /// frame acquired from the camera and the chunk data containing additional
         /// information about the image.
         /// </returns>
         public IObservable<SpinnakerDataFrame> Generate<TSource>(IObservable<TSource> start)
